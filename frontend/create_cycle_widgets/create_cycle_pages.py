@@ -8,8 +8,11 @@ from backend.cycle_repository import CycleRepository
 from frontend.create_cycle_widgets.cc_duration_widgets.cc_duration import CCDurationPage
 from frontend.create_cycle_widgets.cc_groups_widgets.cc_groups import CCGroupsPage
 from frontend.create_cycle_widgets.cc_brightness_widgets.cc_brightness import CCBrightnessPage
-from frontend.create_cycle_widgets.cc_sound_group_mapping_widgets.cc_sound_group_mapping import CCSoundGroupMappingPage
+#from frontend.create_cycle_widgets.cc_sound_group_mapping_widgets.cc_sound_group_mapping import CCSoundGroupMappingPage
 from frontend.create_cycle_widgets.cc_summary_widgets.cc_summary import CCSummary
+
+from frontend.create_cycle_widgets.cc_sound_group_mapping_widgets.cc_sound_group_mapping_new import CCSoundGroupMappingPage
+
 
 class CreateCycleRouter(QWidget):
     def __init__(self, app_router, parent=None):

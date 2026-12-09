@@ -3,6 +3,7 @@ import time
 try:
     from pi5neo import Pi5Neo
 except ImportError:
+    print("import error")
     class Pi5Neo:  # Mock library for running app on non-Raspberry pi OS
         def __init__(self, *args, **kwargs):
             self.num_leds = 120
@@ -41,6 +42,7 @@ class LEDStrip:
         if not 0.0 <= brightness <= 1.0:
             raise ValueError("brightness must be between 0.0 and 1.0")
 
+        #CHECK
         # Keep all RGB channels equal so changing brightness does not shift hue.
         level = round(255 * brightness)
         self.strip.clear_strip()
