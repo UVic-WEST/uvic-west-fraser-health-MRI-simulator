@@ -23,7 +23,7 @@ class LEDStrip:
             led_freq:   SPI clock speed in kHz (default: 800)
     """
 
-    def __init__(self, spi_device='/dev/spidev0.0', led_count=200, led_freq=800):
+    def __init__(self, spi_device='/dev/spidev0.0', led_count=120, led_freq=800):
         self.strip = Pi5Neo(spi_device, led_count, led_freq)
 
 
@@ -34,13 +34,11 @@ class LEDStrip:
             Example:
                 strip.set_white(0.5)  # 50% brightness
         """
-        r = int(255 * brightness)
-        g = int(204 * brightness)
-        b = int(153 * brightness)
+        level = int(255 * brightness)
 
         self.strip.clear_strip()
         for i in range(self.strip.num_leds):
-            self.strip.set_led_color(i, g, r, b)
+            self.strip.set_led_color(i, level, level, level)
         self.strip.update_strip()
 
     def power_off(self):
