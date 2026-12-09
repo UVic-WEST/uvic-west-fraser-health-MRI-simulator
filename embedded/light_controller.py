@@ -13,7 +13,7 @@ class LightController(QObject):
 
     eg: app_router.py -> cycle_running_logic.py -> your_file.py
     '''
-    BASE_BRIGHTNESS = .1
+    BASE_BRIGHTNESS = .5
 
     def __init__(self,parent):
         super().__init__(parent)
