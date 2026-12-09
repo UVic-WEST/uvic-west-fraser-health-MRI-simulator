@@ -23,7 +23,7 @@ class LEDStrip:
             led_freq:   SPI clock speed in kHz (default: 800)
     """
 
-    def __init__(self, spi_device='/dev/spidev0.0', led_count=200, led_freq=800):
+    def __init__(self, spi_device='/dev/spidev0.0', led_count=300, led_freq=800):
         self.strip = Pi5Neo(spi_device, led_count, led_freq)
 
 
@@ -34,9 +34,10 @@ class LEDStrip:
             Example:
                 strip.set_white(0.5)  # 50% brightness
         """
-        level = int(255 * brightness)
 
+        level = int(255 * brightness)
         self.strip.clear_strip()
+
         for i in range(self.strip.num_leds):
             self.strip.set_led_color(i, level, level, level)
         self.strip.update_strip()
@@ -49,23 +50,7 @@ class LEDStrip:
         self.strip.update_strip()
 
 
-if __name__ == '__main__': # Running `python led_strip.py` to test
+if __name__ == '__main__':
 
     led = LEDStrip()
 
-    print('Press Ctrl-C to quit.')
-
-    try:
-        while True:
-            val = input("Enter brightness (0-255): ")
-            try:
-                brightness = int(val)
-                if 0 <= brightness <= 255:
-                    led.set_white(brightness)
-                else:
-                    print("Please enter a number between 0 and 255.")
-            except ValueError:
-                print("Invalid input. Please enter a number.")
-
-    except KeyboardInterrupt:
-        led.power_off()
